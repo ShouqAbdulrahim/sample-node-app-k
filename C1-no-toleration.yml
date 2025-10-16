@@ -1,0 +1,32 @@
+
+# C1-no-toleration.yml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web-no-toleration
+spec:
+  containers:
+    - name: nginx
+      image: nginx:1.27-alpine
+      ports:
+        - containerPort: 80
+
+
+# C2-with-toleration.yml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web-with-toleration
+spec:
+  tolerations:
+    - key: "workload"
+      operator: "Equal"
+      value: "critical"
+      effect: "NoSchedule"
+  containers:
+    - name: nginx
+      image: nginx:1.27-alpine
+      ports:
+        - containerPort: 80
+
+

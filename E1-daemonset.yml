@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: hello-daemon
+spec:
+  selector:
+    matchLabels:
+      app: hello-daemon
+  template:
+    metadata:
+      labels:
+        app: hello-daemon
+    spec:
+      tolerations:
+        - key: "workload"
+          operator: "Equal"
+          value: "critical"
+          effect: "NoSchedule"
+      containers:
+        - name: hello
+          image: busybox:1.36
+          command: ["sh", "-c", "while true; do echo $(hostname); sleep 30; done"]

@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cpu-mem-explicit
+spec:
+  containers:
+    - name: stress
+      image: ghcr.io/kubernetes-sigs/metrics-server/metrics-server:v0.7.2
+      args: ["--version"]   # benign
+      resources:
+        requests:
+          cpu: "300m"
+          memory: "200Mi"
+        limits:
+          cpu: "600m"
+          memory: "400Mi"
